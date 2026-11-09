@@ -1,9 +1,5 @@
 # Parcial Objetos — The Starters
 
-Paradigmas de Programación — UTN FRBA
-
----
-
 ## Tema 1
 
 Todo entrenador recuerda su primera elección en el laboratorio del Profesor Oak: Bulbasaur, Charmander o Squirtle. (Y algunos, que se quedaron dormidos, salieron con un Pikachu.) Nos pidieron modelar el mundo Pokémon utilizando los conceptos del paradigma de objetos.
