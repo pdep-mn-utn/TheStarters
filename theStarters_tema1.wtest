@@ -1,0 +1,274 @@
+import theStarters_tema1.*
+
+// =====================================================================
+// The Starters — Tema 1 — Tests
+// =====================================================================
+
+describe "Punto 1: ¡Está evolucionando!" {
+
+  test "Un pokémon que sube de nivel sin alcanzar el nivel de evolución conserva su especie" {
+    chispa.subirDeNivel()
+    assert.equals(6, chispa.nivel())
+    assert.equals(charmander, chispa.especie())
+  }
+
+  test "Al alcanzar el nivel de evolución, el pokémon evoluciona y sigue siendo el mismo" {
+    14.times({ _ => chispa.subirDeNivel() })   // de 5 a 19
+    assert.equals(charmeleon, chispa.especie())
+    assert.equals(19, chispa.nivel())
+    assert.equals("Chispa", chispa.apodo())
+    assert.that(matias.equipo().contains(chispa))
+  }
+
+  test "Una evolución intermedia también evoluciona al llegar a su nivel" {
+    const charmy = new Pokemon(apodo = "Charmy", especie = charmeleon, nivel = 35)
+    charmy.subirDeNivel()
+    assert.equals(charizard, charmy.especie())
+  }
+
+  test "Una especie final sube de nivel sin evolucionar" {
+    const zard = new Pokemon(apodo = "Zard", especie = charizard, nivel = 50)
+    zard.subirDeNivel()
+    assert.equals(51, zard.nivel())
+    assert.equals(charizard, zard.especie())
+  }
+
+  test "Un pokémon puede llegar al nivel máximo" {
+    const zard = new Pokemon(apodo = "Zard", especie = charizard, nivel = 99)
+    zard.subirDeNivel()
+    assert.equals(100, zard.nivel())
+  }
+
+  test "Un pokémon no puede superar el nivel máximo" {
+    const zard = new Pokemon(apodo = "Zard", especie = charizard, nivel = 100)
+    assert.throwsExceptionWithMessage("Zard ya está en el nivel máximo", { zard.subirDeNivel() })
+    assert.equals(100, zard.nivel())
+  }
+}
+
+describe "Punto 2: ¡Pokébola, ve!" {
+  const pokeball = new Pokeball()
+  const superball = new Superball()
+  const ultraball = new Ultraball()
+  const masterball = new Masterball()
+  const red = new Entrenador(nombre = "Red", mochila = [pokeball, superball, ultraball, masterball])
+
+  test "Una Pokéball captura a un pokémon salvaje de nivel 20 y lo suma al equipo" {
+    const salvaje = new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 20)
+    red.lanzar(pokeball, salvaje)
+    assert.that(red.equipo().contains(salvaje))
+    assert.notThat(salvaje.esSalvaje())
+  }
+
+  test "Una Pokéball no captura a un pokémon de nivel 21, pero se pierde igual" {
+    const salvaje = new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 21)
+    red.lanzar(pokeball, salvaje)
+    assert.notThat(red.equipo().contains(salvaje))
+    assert.that(salvaje.esSalvaje())
+    assert.notThat(red.mochila().contains(pokeball))
+  }
+
+  test "Una Superball captura a un pokémon salvaje de nivel 40" {
+    const salvaje = new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 40)
+    red.lanzar(superball, salvaje)
+    assert.that(red.equipo().contains(salvaje))
+  }
+
+  test "Una Superball no captura a un pokémon de nivel 41" {
+    const salvaje = new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 41)
+    red.lanzar(superball, salvaje)
+    assert.notThat(red.equipo().contains(salvaje))
+  }
+
+  test "Una Ultraball captura a un pokémon que todavía puede evolucionar, aunque sea de nivel alto" {
+    const salvaje = new Pokemon(apodo = "Salvaje", especie = charmeleon, nivel = 35)
+    red.lanzar(ultraball, salvaje)
+    assert.that(red.equipo().contains(salvaje))
+  }
+
+  test "Una Ultraball no captura a un pokémon de especie final" {
+    const salvaje = new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 5)
+    red.lanzar(ultraball, salvaje)
+    assert.notThat(red.equipo().contains(salvaje))
+  }
+
+  test "Una Masterball captura a cualquier pokémon salvaje" {
+    const salvaje = new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 99)
+    red.lanzar(masterball, salvaje)
+    assert.that(red.equipo().contains(salvaje))
+  }
+
+  test "Ninguna pokébola captura a un pokémon que ya tiene entrenador" {
+    red.lanzar(masterball, chispa)
+    assert.notThat(red.equipo().contains(chispa))
+    assert.that(matias.equipo().contains(chispa))
+    assert.notThat(red.mochila().contains(masterball))
+  }
+
+  test "No se puede lanzar una pokébola que no está en la mochila" {
+    const otraPokeball = new Pokeball()
+    const salvaje = new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 5)
+    assert.throwsExceptionWithMessage("Red no tiene esa pokébola en la mochila", { red.lanzar(otraPokeball, salvaje) })
+    assert.equals(4, red.mochila().size())
+    assert.that(salvaje.esSalvaje())
+  }
+
+  test "No se puede lanzar una pokébola con el equipo completo" {
+    const equipoCompleto = #{}
+    6.times({ i => equipoCompleto.add(new Pokemon(apodo = "Pk" + i, especie = charizard, salvaje = false)) })
+    const misty = new Entrenador(nombre = "Misty", equipo = equipoCompleto, mochila = [masterball])
+    const salvaje = new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 5)
+    assert.throwsExceptionWithMessage("Misty ya tiene el equipo completo", { misty.lanzar(masterball, salvaje) })
+    assert.that(misty.mochila().contains(masterball))
+    assert.that(salvaje.esSalvaje())
+  }
+}
+
+describe "Punto 3: ¡Te reto!" {
+
+  test "Gana el entrenador cuyo pokémon tiene mayor nivel, y ese pokémon sube de nivel" {
+    matias.desafiar(campista)                  // Chispa 5 vs Rocoso 10
+    assert.that(campista.vencio(matias))
+    assert.notThat(matias.vencio(campista))
+    assert.equals(11, rocoso.nivel())
+    assert.equals(5, chispa.nivel())
+  }
+
+  test "Si empatan, gana el entrenador que desafía" {
+    5.times({ _ => chispa.subirDeNivel() })    // Chispa 10 vs Rocoso 10
+    matias.desafiar(campista)
+    assert.that(matias.vencio(campista))
+    assert.equals(11, chispa.nivel())
+  }
+
+  test "Un entrenador del camino se supera venciéndolo" {
+    5.times({ _ => chispa.subirDeNivel() })
+    matias.desafiar(campista)
+    assert.that(campista.superadoPor(matias))
+  }
+
+  test "Un gimnasio no se supera si falta vencer al líder" {
+    5.times({ _ => chispa.subirDeNivel() })
+    matias.desafiar(campista)
+    assert.notThat(gimnasioPlateada.superadoPor(matias))
+  }
+
+  test "Entrenando a Chispa se supera el gimnasio de Ciudad Plateada" {
+    9.times({ _ => chispa.subirDeNivel() })    // nivel 14
+    matias.desafiar(campista)                  // 14 vs 10 → nivel 15
+    matias.desafiar(brock)                     // 15 vs 14 → nivel 16, evoluciona
+    assert.that(gimnasioPlateada.superadoPor(matias))
+    assert.equals(charmeleon, chispa.especie())
+  }
+
+  test "Superar el gimnasio no alcanza para superar la Liga: falta el campeón" {
+    9.times({ _ => chispa.subirDeNivel() })
+    matias.desafiar(campista)
+    matias.desafiar(brock)
+    assert.notThat(ligaPokemon.superadoPor(matias))
+  }
+
+  test "Entrenando a Chispa se supera la Liga: el gimnasio y el campeón Ash" {
+    9.times({ _ => chispa.subirDeNivel() })
+    matias.desafiar(campista)
+    matias.desafiar(brock)                     // nivel 16
+    24.times({ _ => chispa.subirDeNivel() })   // nivel 40, evoluciona a charizard en el 36
+    matias.desafiar(ash)                       // empate 40 a 40: gana quien desafía
+    assert.that(ligaPokemon.superadoPor(matias))
+    assert.equals(charizard, chispa.especie())
+  }
+}
+
+describe "Punto 4: ¿Sos un Maestro Pokémon?" {
+
+  method superarGimnasio() {
+    9.times({ _ => chispa.subirDeNivel() })
+    matias.desafiar(campista)
+    matias.desafiar(brock)
+  }
+
+  method superarLiga() {
+    self.superarGimnasio()
+    24.times({ _ => chispa.subirDeNivel() })
+    matias.desafiar(ash)
+  }
+
+  method vencerRivales(cantidad) {
+    cantidad.times({ i =>
+      matias.desafiar(new Entrenador(nombre = "Rival" + i,
+        equipo = #{ new Pokemon(apodo = "Debil" + i, especie = geodude, salvaje = false) }))
+    })
+  }
+
+  test "Un campeón no es Maestro Pokémon si no superó la Liga" {
+    assert.notThat(matias.esMaestroPokemon())
+  }
+
+  test "Un campeón no es Maestro Pokémon si solo superó el gimnasio" {
+    self.superarGimnasio()
+    assert.notThat(matias.esMaestroPokemon())
+  }
+
+  test "Un campeón es Maestro Pokémon cuando supera la Liga" {
+    self.superarLiga()
+    assert.that(matias.esMaestroPokemon())
+  }
+
+  test "Un coleccionista no es Maestro Pokémon con menos de 8 gimnasios superados" {
+    matias.criterioDeMaestria(coleccionista)
+    self.superarGimnasio()
+    assert.notThat(matias.esMaestroPokemon())
+  }
+
+  test "Un callejero que venció a 10 entrenadores todavía no es Maestro Pokémon" {
+    matias.criterioDeMaestria(callejero)
+    self.vencerRivales(10)
+    assert.notThat(matias.esMaestroPokemon())
+  }
+
+  test "Un callejero que venció a 11 entrenadores es Maestro Pokémon" {
+    matias.criterioDeMaestria(callejero)
+    self.vencerRivales(11)
+    assert.that(matias.esMaestroPokemon())
+  }
+
+  test "Al cambiar de criterio, el entrenador sigue siendo el mismo y cambia su respuesta" {
+    self.superarLiga()
+    assert.that(matias.esMaestroPokemon())
+    matias.criterioDeMaestria(callejero)
+    assert.notThat(matias.esMaestroPokemon())
+  }
+}
+
+describe "Bonus: ¡Pika pika!" {
+  const pika = new Pokemon(apodo = "Pika", especie = pikachu)
+
+  test "Pikachu evoluciona a Raichu con una Piedra Trueno y sigue siendo el mismo" {
+    pika.recibirPiedraTrueno()
+    assert.equals(raichu, pika.especie())
+    assert.equals("Pika", pika.apodo())
+  }
+
+  test "Pikachu no evoluciona por nivel" {
+    30.times({ _ => pika.subirDeNivel() })
+    assert.equals(pikachu, pika.especie())
+  }
+
+  test "Una especie que no evoluciona con piedra no puede recibir una Piedra Trueno" {
+    assert.throwsExceptionWithMessage("Chispa no evoluciona con Piedra Trueno", { chispa.recibirPiedraTrueno() })
+    assert.equals(charmander, chispa.especie())
+  }
+
+  test "Raichu no puede volver a evolucionar con una Piedra Trueno" {
+    pika.recibirPiedraTrueno()
+    assert.throwsExceptionWithMessage("Pika no evoluciona con Piedra Trueno", { pika.recibirPiedraTrueno() })
+    assert.equals(raichu, pika.especie())
+  }
+
+  test "Pikachu todavía puede evolucionar, así que una Ultraball lo captura" {
+    const ultraball = new Ultraball()
+    const red = new Entrenador(nombre = "Red", mochila = [ultraball])
+    red.lanzar(ultraball, pika)
+    assert.that(red.equipo().contains(pika))
+  }
+}
