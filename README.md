@@ -1,3 +1,5 @@
+[![build](https://github.com/matmirr/TheStarters/actions/workflows/ci.yml/badge.svg)](https://github.com/matmirr/TheStarters/actions/workflows/ci.yml)
+
 # Parcial Objetos — The Starters
 
 ## Tema 1
