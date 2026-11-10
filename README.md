@@ -8,7 +8,7 @@ Todo entrenador recuerda su primera elección en el laboratorio del Profesor Oak
 
 *Aclaración: no hace falta escribir getters, setters ni tests. Alcanza con declarar los atributos e indicar cuáles tienen accessors.*
 
-### Punto 1: ¡Está evolucionando! (2 puntos)
+### Punto 1: ¡Está evolucionando! (2,5 puntos)
 
 De cada pokémon conocemos su apodo, su especie y su nivel (de 1 a 100). En la región de Kanto se conocen 151 especies, pero en este parcial vamos a trabajar solo con las de la tabla.
 
@@ -33,7 +33,7 @@ Se pide:
 - Modelar las especies de la familia elegida y crear tu starter con su apodo.
 - Que un pokémon pueda **subir de nivel**, teniendo en cuenta las reglas del negocio. En caso de no cumplir alguna, defina de qué manera debe responder.
 
-### Punto 2: ¡Pokébola, ve! (2,5 puntos)
+### Punto 2: ¡Pokébola, ve! (2 puntos)
 
 Los entrenadores salen a capturar pokémon salvajes, es decir, los que no tienen entrenador. Cada entrenador lleva una mochila con pokébolas y tiene un equipo de hasta 6 pokémon. Vos también sos entrenador: tu equipo empieza con tu starter y tu mochila, con algunas pokébolas.
 
@@ -46,7 +46,7 @@ Toda pokébola captura a un pokémon si es salvaje, y además:
 
 Se pide que un entrenador pueda **lanzar una pokébola de su mochila a un pokémon**. La pokébola se pierde, capture o no al pokémon; si lo captura, el pokémon pasa al equipo del entrenador. No se puede lanzar una pokébola que no está en la mochila, ni hacerlo con el equipo completo. En caso de no cumplir alguna regla, defina de qué manera debe responder.
 
-### Punto 3: ¡Te reto! (3 puntos)
+### Punto 3: ¡Te reto! (2,5 puntos)
 
 Un entrenador puede desafiar a otro a un combate: cada uno pone a su pokémon de mayor nivel y gana el de mayor nivel (si empatan, gana el de quien desafió). El pokémon ganador sube de nivel, y queda registrado que su entrenador venció al otro.
 
@@ -63,7 +63,7 @@ Se pide:
 - Mostrar por consola cómo **entrenarías a tu starter para superar el gimnasio de Ciudad Plateada**: adentro hay un campista con un Geodude de nivel 10 y, al final, el líder Brock con un Onix de nivel 14 (para este parcial, ninguno de los dos evoluciona). Mostrá también cómo se consulta si superaste ese gimnasio.
 - Modelar **la Liga Pokémon** de este parcial, formada por el gimnasio de Ciudad Plateada y el campeón **Ash**, cuyo equipo es un Charizard de nivel 40 (si no es de tu familia, alcanza con modelarlo como una especie sin evolución). Mostrá cómo llegarías a superarla.
 
-### Punto 4: ¿Sos un Maestro Pokémon? (1,5 puntos)
+### Punto 4: ¿Sos un Maestro Pokémon? (2 puntos)
 
 Cada entrenador tiene su propio criterio para considerarse un Maestro Pokémon, y puede cambiarlo a lo largo de su viaje:
 
@@ -89,7 +89,7 @@ Todo entrenador recuerda su primera elección en el laboratorio del Profesor Oak
 
 *Aclaración: no hace falta escribir getters, setters ni tests. Alcanza con declarar los atributos e indicar cuáles tienen accessors.*
 
-### Punto 1: ¡Está evolucionando! (2 puntos)
+### Punto 1: ¡Está evolucionando! (2,5 puntos)
 
 De cada pokémon conocemos su apodo, su especie y su nivel (de 1 a 50). En la región de Kanto se conocen 151 especies, pero en este parcial vamos a trabajar solo con las de la tabla.
 
@@ -114,7 +114,7 @@ Se pide:
 - Modelar las especies de la familia elegida y crear tu starter con su apodo.
 - Que un pokémon pueda **subir de nivel**, teniendo en cuenta las reglas del negocio. En caso de no cumplir alguna, defina de qué manera debe responder.
 
-### Punto 2: ¡Pokébola, ve! (2,5 puntos)
+### Punto 2: ¡Pokébola, ve! (2 puntos)
 
 Los entrenadores salen a capturar pokémon salvajes, es decir, los que no tienen entrenador. Cada entrenador lleva una mochila con pokébolas y tiene un equipo de hasta 6 pokémon. Vos también sos entrenador: tu equipo empieza con tu starter y tu mochila, con algunas pokébolas.
 
@@ -127,7 +127,7 @@ Toda pokébola captura a un pokémon si es salvaje, y además:
 
 Se pide que un entrenador pueda **lanzar una pokébola de su mochila a un pokémon**. La pokébola se pierde, capture o no al pokémon; si lo captura, el pokémon pasa al equipo del entrenador. No se puede lanzar una pokébola que no está en la mochila, ni hacerlo con el equipo completo. En caso de no cumplir alguna regla, defina de qué manera debe responder.
 
-### Punto 3: ¡Te reto! (3 puntos)
+### Punto 3: ¡Te reto! (2,5 puntos)
 
 Un entrenador puede desafiar a otro a un combate: cada uno pone a su pokémon de mayor nivel y gana el de mayor nivel (si empatan, gana el de quien fue desafiado). El pokémon ganador sube de nivel, y queda registrado que su entrenador venció al otro.
 
@@ -144,7 +144,7 @@ Se pide:
 - Mostrar por consola cómo **entrenarías a tu starter para superar el gimnasio de Ciudad Celeste**: adentro hay una nadadora con un Goldeen de nivel 15 y, al final, la líder Misty con un Starmie de nivel 18 (para este parcial, ninguno de los dos evoluciona). Mostrá también cómo se consulta si superaste ese gimnasio.
 - Modelar **la Liga Pokémon** de este parcial, formada por el gimnasio de Ciudad Celeste y el campeón **Gary**, cuyo equipo es un Blastoise de nivel 40 (si no es de tu familia, alcanza con modelarlo como una especie sin evolución). Mostrá cómo llegarías a superarla.
 
-### Punto 4: ¿Sos un Maestro Pokémon? (1,5 puntos)
+### Punto 4: ¿Sos un Maestro Pokémon? (2,5 puntos)
 
 Cada entrenador tiene su propio criterio para considerarse un Maestro Pokémon, y puede cambiarlo a lo largo de su viaje:
 
