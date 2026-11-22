@@ -44,7 +44,10 @@ Toda pokébola captura a un pokémon si es salvaje, y además:
 - **Ultraball:** todavía puede evolucionar.
 - **Masterball:** no pide nada más.
 
-Se pide que un entrenador pueda **lanzar una pokébola de su mochila a un pokémon**. La pokébola se pierde, capture o no al pokémon; si lo captura, el pokémon pasa al equipo del entrenador. No se puede lanzar una pokébola que no está en la mochila, ni hacerlo con el equipo completo. En caso de no cumplir alguna regla, defina de qué manera debe responder.
+Se pide:
+
+- Saber si una pokébola **captura** a un pokémon.
+- Que un entrenador pueda **lanzar una pokébola de su mochila a un pokémon**. La pokébola se pierde, capture o no al pokémon; si lo captura, el pokémon pasa al equipo del entrenador. No se puede lanzar una pokébola que no está en la mochila, ni hacerlo con el equipo completo. En caso de no cumplir alguna regla, defina de qué manera debe responder.
 
 ### Punto 3: ¡Te reto! (2,5 puntos)
 
@@ -125,7 +128,10 @@ Toda pokébola captura a un pokémon si es salvaje, y además:
 - **Ultraball:** ya no puede evolucionar más.
 - **Masterball:** no pide nada más.
 
-Se pide que un entrenador pueda **lanzar una pokébola de su mochila a un pokémon**. La pokébola se pierde, capture o no al pokémon; si lo captura, el pokémon pasa al equipo del entrenador. No se puede lanzar una pokébola que no está en la mochila, ni hacerlo con el equipo completo. En caso de no cumplir alguna regla, defina de qué manera debe responder.
+Se pide:
+
+- Saber si una pokébola **captura** a un pokémon.
+- Que un entrenador pueda **lanzar una pokébola de su mochila a un pokémon**. La pokébola se pierde, capture o no al pokémon; si lo captura, el pokémon pasa al equipo del entrenador. No se puede lanzar una pokébola que no está en la mochila, ni hacerlo con el equipo completo. En caso de no cumplir alguna regla, defina de qué manera debe responder.
 
 ### Punto 3: ¡Te reto! (2,5 puntos)
 

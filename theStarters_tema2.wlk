@@ -106,14 +106,16 @@ class PokebolaConNivelMaximo inherits Pokebola {
   override method condicionDeCaptura(pokemon) = pokemon.nivel() <= nivelMaximo
 }
 
-class Pokeball  inherits PokebolaConNivelMaximo(nivelMaximo = 15) {}
-class Superball inherits PokebolaConNivelMaximo(nivelMaximo = 30) {}
+// Las pokébolas no tienen estado propio: alcanza con un objeto por tipo,
+// que puede estar varias veces en una mochila
+const pokeball = new PokebolaConNivelMaximo(nivelMaximo = 15)
+const superball = new PokebolaConNivelMaximo(nivelMaximo = 30)
 
-class Ultraball inherits Pokebola {
+object ultraball inherits Pokebola {
   override method condicionDeCaptura(pokemon) = !pokemon.puedeEvolucionar()
 }
 
-class Masterball inherits Pokebola {
+object masterball inherits Pokebola {
   override method condicionDeCaptura(pokemon) = true
 }
 
@@ -173,7 +175,7 @@ class Entrenador {
 }
 
 // Yo, entrenador
-const matias = new Entrenador(nombre = "Matías", equipo = #{chispa}, mochila = [new Pokeball(), new Superball(), new Ultraball()])
+const matias = new Entrenador(nombre = "Matías", equipo = #{chispa}, mochila = [pokeball, superball, ultraball])
 
 // ---------------------------------------------------------------------
 // Punto 3: ¡Te reto! 
