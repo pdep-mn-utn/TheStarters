@@ -8,7 +8,7 @@ Todo entrenador recuerda su primera elección en el laboratorio del Profesor Oak
 
 *Aclaración: no hace falta escribir getters, setters ni tests. Alcanza con declarar los atributos e indicar cuáles tienen accessors.*
 
-### Punto 1: ¡Está evolucionando! (2,5 puntos)
+### Punto 1: ¡Está evolucionando! (3 puntos)
 
 De cada pokémon conocemos su apodo y su nivel (de 1 a 100). Hay pokémon de distintas especies: en la región de Kanto se conocen 151, pero en este parcial vamos a trabajar solo con las de la tabla.
 
@@ -49,7 +49,7 @@ Se pide:
 - Saber si una pokébola **captura** a un pokémon.
 - Que un entrenador pueda **lanzar una pokébola de su mochila a un pokémon**. La pokébola se pierde, capture o no al pokémon; si lo captura, el pokémon pasa al equipo del entrenador. No se puede lanzar una pokébola que no está en la mochila, ni hacerlo con el equipo completo. En caso de no cumplir alguna regla, defina de qué manera debe responder.
 
-### Punto 3: ¡Te reto! (2,5 puntos)
+### Punto 3: ¡Te reto! (3 puntos)
 
 Un entrenador puede desafiar a otro a un combate: cada uno pone a su pokémon de mayor nivel y gana el de mayor nivel (si empatan, gana el de quien desafió). El pokémon ganador sube de nivel (salvo que ya esté en el nivel máximo), y queda registrado que su entrenador venció al otro.
 
@@ -76,13 +76,13 @@ Cada entrenador tiene su propio criterio para considerarse un Maestro Pokémon, 
 
 Se pide saber si un entrenador **es un Maestro Pokémon**, y mostrar cómo tu entrenador **cambia de criterio**.
 
-### Punto Bonus: ¡Pika pika! (1 punto)
+### Punto Bonus: ¡Pika pika! (1 punto extra)
 
 Agregar a **Pikachu**, que evoluciona a **Raichu** (sin evolución). Pikachu no evoluciona por nivel: lo hace solamente si se le da una Piedra Trueno.
 
 Se pide que un pokémon pueda **recibir una Piedra Trueno**, teniendo en cuenta las reglas del negocio. En caso de no cumplir alguna, defina de qué manera debe responder.
 
-**Nota:** la nota es la suma de los puntos obtenidos. Se aprueba con 6. Los puntos 1 a 4 suman 9; el 10 requiere el bonus.
+**Nota:** la nota es la suma de los puntos obtenidos, con un máximo de 10. Se aprueba con 6. Los puntos 1 a 4 suman 10; el bonus es opcional y suma 1 punto extra.
 
 ---
 
@@ -92,7 +92,7 @@ Todo entrenador recuerda su primera elección en el laboratorio del Profesor Oak
 
 *Aclaración: no hace falta escribir getters, setters ni tests. Alcanza con declarar los atributos e indicar cuáles tienen accessors.*
 
-### Punto 1: ¡Está evolucionando! (2,5 puntos)
+### Punto 1: ¡Está evolucionando! (3 puntos)
 
 De cada pokémon conocemos su apodo y su nivel (de 1 a 50). Hay pokémon de distintas especies: en la región de Kanto se conocen 151, pero en este parcial vamos a trabajar solo con las de la tabla.
 
@@ -133,7 +133,7 @@ Se pide:
 - Saber si una pokébola **captura** a un pokémon.
 - Que un entrenador pueda **lanzar una pokébola de su mochila a un pokémon**. La pokébola se pierde, capture o no al pokémon; si lo captura, el pokémon pasa al equipo del entrenador. No se puede lanzar una pokébola que no está en la mochila, ni hacerlo con el equipo completo. En caso de no cumplir alguna regla, defina de qué manera debe responder.
 
-### Punto 3: ¡Te reto! (2,5 puntos)
+### Punto 3: ¡Te reto! (3 puntos)
 
 Un entrenador puede desafiar a otro a un combate: cada uno pone a su pokémon de mayor nivel y gana el de mayor nivel (si empatan, gana el de quien fue desafiado). El pokémon ganador sube de nivel (salvo que ya esté en el nivel máximo), y queda registrado que su entrenador venció al otro.
 
@@ -160,10 +160,10 @@ Cada entrenador tiene su propio criterio para considerarse un Maestro Pokémon, 
 
 Se pide saber si un entrenador **es un Maestro Pokémon**, y mostrar cómo tu entrenador **cambia de criterio**.
 
-### Punto Bonus: ¡Pika pika! (1 punto)
+### Punto Bonus: ¡Pika pika! (1 punto extra)
 
 Agregar a **Pikachu**, que evoluciona a **Raichu** (sin evolución). Pikachu no evoluciona por nivel: lo hace solamente si se le da una Piedra Trueno y ya tiene nivel 20 o más.
 
 Se pide que un pokémon pueda **recibir una Piedra Trueno**, teniendo en cuenta las reglas del negocio. En caso de no cumplir alguna, defina de qué manera debe responder.
 
-**Nota:** la nota es la suma de los puntos obtenidos. Se aprueba con 6. Los puntos 1 a 4 suman 9; el 10 requiere el bonus.
+**Nota:** la nota es la suma de los puntos obtenidos, con un máximo de 10. Se aprueba con 6. Los puntos 1 a 4 suman 10; el bonus es opcional y suma 1 punto extra.
