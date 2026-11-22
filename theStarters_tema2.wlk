@@ -16,15 +16,21 @@ class Pokemon {
   method subirDeNivel() {
     self.validarNivelMaximo()
     nivel += 1
-    especie.subioDeNivel(self)
+    especie.evolucionarSiCorresponde(self)
   }
 
+  method estaEnNivelMaximo() = nivel == self.nivelMaximo()
+
   method validarNivelMaximo() {
-    if (nivel == self.nivelMaximo())
+    if (self.estaEnNivelMaximo())
       throw new DomainException(message = apodo + " ya está en el nivel máximo")
   }
 
   method evolucionarA(nuevaEspecie) { especie = nuevaEspecie }
+
+  method ganarCombate() {
+    if (!self.estaEnNivelMaximo()) self.subirDeNivel()
+  }
 
   method esSalvaje() = salvaje                              
   method serCapturado() { salvaje = false }                 
@@ -33,9 +39,12 @@ class Pokemon {
   method recibirPiedraTrueno() { especie.recibirPiedraTrueno(self) }   
 }
 
-class Especie {                                    
-  method subioDeNivel(pokemon)                     
-  method puedeEvolucionar()                       
+// Por defecto, ni subir de nivel ni la Piedra Trueno hacen evolucionar:
+// cada especie redefine solamente lo que sí la hace evolucionar
+class Especie {
+  method puedeEvolucionar()
+
+  method evolucionarSiCorresponde(pokemon) { }
 
   method recibirPiedraTrueno(pokemon) {
     throw new DomainException(message = pokemon.apodo() + " no evoluciona con Piedra Trueno")
@@ -43,25 +52,25 @@ class Especie {
 }
 
 class EspecieFinal inherits Especie {
-  override method subioDeNivel(pokemon) { }
-  override method puedeEvolucionar() = false       
+  override method puedeEvolucionar() = false
 }
 
-class EspecieQueEvoluciona inherits Especie {      
+class EspecieQueEvolucionaPorNivel inherits Especie {
   const evolucion
-  override method puedeEvolucionar() = true        
-}
-
-class EspecieQueEvolucionaPorNivel inherits EspecieQueEvoluciona {
   const nivelDeEvolucion
 
-  override method subioDeNivel(pokemon) {
+  override method puedeEvolucionar() = true
+
+  override method evolucionarSiCorresponde(pokemon) {
     if (pokemon.nivel() == nivelDeEvolucion) pokemon.evolucionarA(evolucion)
   }
 }
 
-class EspecieQueEvolucionaConPiedra inherits EspecieQueEvoluciona {
-  override method subioDeNivel(pokemon) { }
+class EspecieQueEvolucionaConPiedra inherits Especie {
+  const evolucion
+
+  override method puedeEvolucionar() = true
+
   method nivelMinimoParaPiedra() = 20
 
   override method recibirPiedraTrueno(pokemon) {
@@ -76,12 +85,12 @@ class EspecieQueEvolucionaConPiedra inherits EspecieQueEvoluciona {
 }
 
 // Familia elegida: Charmander
-object charmander inherits EspecieQueEvolucionaPorNivel(evolucion = charmeleon, nivelDeEvolucion = 16) {}
-object charmeleon inherits EspecieQueEvolucionaPorNivel(evolucion = charizard,  nivelDeEvolucion = 36) {}
-object charizard  inherits EspecieFinal {}
+const charmander = new EspecieQueEvolucionaPorNivel(evolucion = charmeleon, nivelDeEvolucion = 16)
+const charmeleon = new EspecieQueEvolucionaPorNivel(evolucion = charizard,  nivelDeEvolucion = 36)
+const charizard = new EspecieFinal()
 
 // Mi starter (nivel 5); desde el punto 2 ya no es salvaje: está en el equipo de matias
-object chispa inherits Pokemon(apodo = "Chispa", especie = charmander, nivel = 5, salvaje = false) {}
+const chispa = new Pokemon(apodo = "Chispa", especie = charmander, nivel = 5, salvaje = false)
 
 // ---------------------------------------------------------------------
 // Punto 2: ¡Pokébola, ve!  
@@ -152,7 +161,7 @@ class Entrenador {
   }
 
   method ganarContra(rival) {
-    self.pokemonMasFuerte().subirDeNivel()
+    self.pokemonMasFuerte().ganarCombate()
     vencidos.add(rival)
   }
 
@@ -164,7 +173,7 @@ class Entrenador {
 }
 
 // Yo, entrenador
-object matias inherits Entrenador(nombre = "Matías", equipo = #{chispa}, mochila = [new Pokeball(), new Superball(), new Ultraball()]) {}
+const matias = new Entrenador(nombre = "Matías", equipo = #{chispa}, mochila = [new Pokeball(), new Superball(), new Ultraball()])
 
 // ---------------------------------------------------------------------
 // Punto 3: ¡Te reto! 
@@ -176,23 +185,23 @@ class DesafioCompuesto {
 }
 
 // Gimnasio de Ciudad Celeste: el último entrenador es la líder
-object goldeen inherits EspecieFinal {}
-object starmie inherits EspecieFinal {}
+const goldeen = new EspecieFinal()
+const starmie = new EspecieFinal()
 
-object aleta     inherits Pokemon(apodo = "Aleta", especie = goldeen, nivel = 15, salvaje = false) {}
-object nadadora  inherits Entrenador(nombre = "Nadadora", equipo = #{aleta}) {}
+const aleta = new Pokemon(apodo = "Aleta", especie = goldeen, nivel = 15, salvaje = false)
+const nadadora = new Entrenador(nombre = "Nadadora", equipo = #{aleta})
 
-object estrella inherits Pokemon(apodo = "Estrella", especie = starmie, nivel = 18, salvaje = false) {}
-object misty    inherits Entrenador(nombre = "Misty", equipo = #{estrella}) {}
+const estrella = new Pokemon(apodo = "Estrella", especie = starmie, nivel = 18, salvaje = false)
+const misty = new Entrenador(nombre = "Misty", equipo = #{estrella})
 
-object gimnasioCeleste inherits DesafioCompuesto(desafios = [nadadora, misty]) {}
+const gimnasioCeleste = new DesafioCompuesto(desafios = [nadadora, misty])
 
 // La Liga de este parcial: el gimnasio (compuesto) y el campeón Gary (hoja)
-object blastoise inherits EspecieFinal {}   // no es de la familia elegida: alcanza como especie sin evolución
-object blastoiseDeGary inherits Pokemon(apodo = "Blastoise de Gary", especie = blastoise, nivel = 40, salvaje = false) {}
-object gary inherits Entrenador(nombre = "Gary", equipo = #{blastoiseDeGary}) {}
+const blastoise = new EspecieFinal()   // no es de la familia elegida: alcanza como especie sin evolución
+const blastoiseDeGary = new Pokemon(apodo = "Blastoise de Gary", especie = blastoise, nivel = 40, salvaje = false)
+const gary = new Entrenador(nombre = "Gary", equipo = #{blastoiseDeGary})
 
-object ligaPokemon inherits DesafioCompuesto(desafios = [gimnasioCeleste, gary]) {}
+const ligaPokemon = new DesafioCompuesto(desafios = [gimnasioCeleste, gary])
 
 // En consola:
 //   14.times({ _ => chispa.subirDeNivel() }) // Chispa pasa de nivel 5 a 19 (evoluciona en el 16)
@@ -228,5 +237,5 @@ object completo {
 // Bonus: ¡Pika pika!
 // ---------------------------------------------------------------------
 
-object pikachu inherits EspecieQueEvolucionaConPiedra(evolucion = raichu) {}
-object raichu  inherits EspecieFinal {}
+const pikachu = new EspecieQueEvolucionaConPiedra(evolucion = raichu)
+const raichu = new EspecieFinal()

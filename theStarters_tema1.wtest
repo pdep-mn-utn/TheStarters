@@ -141,6 +141,14 @@ describe "Punto 3: ¡Te reto!" {
     assert.equals(11, chispa.nivel())
   }
 
+  test "Un pokémon en el nivel máximo gana el combate igual, pero no sube de nivel" {
+    const tope = new Pokemon(apodo = "Tope", especie = charizard, nivel = 100, salvaje = false)
+    const red = new Entrenador(nombre = "Red", equipo = #{tope})
+    red.desafiar(campista)
+    assert.that(red.vencio(campista))
+    assert.equals(100, tope.nivel())
+  }
+
   test "Un entrenador del camino se supera venciéndolo" {
     5.times({ _ => chispa.subirDeNivel() })
     matias.desafiar(campista)
@@ -214,10 +222,16 @@ describe "Punto 4: ¿Sos un Maestro Pokémon?" {
     assert.that(matias.esMaestroPokemon())
   }
 
-  test "Un coleccionista no es Maestro Pokémon con menos de 8 gimnasios superados" {
-    matias.criterioDeMaestria(coleccionista)
-    self.superarGimnasio()
+  test "Un criador no es Maestro Pokémon si algún pokémon de su equipo todavía puede evolucionar" {
+    matias.criterioDeMaestria(criador)
+    30.times({ _ => chispa.subirDeNivel() })   // nivel 35: charmeleon
     assert.notThat(matias.esMaestroPokemon())
+  }
+
+  test "Un criador es Maestro Pokémon cuando ningún pokémon de su equipo puede seguir evolucionando" {
+    matias.criterioDeMaestria(criador)
+    31.times({ _ => chispa.subirDeNivel() })   // nivel 36: charizard
+    assert.that(matias.esMaestroPokemon())
   }
 
   test "Un callejero que venció a 10 entrenadores todavía no es Maestro Pokémon" {

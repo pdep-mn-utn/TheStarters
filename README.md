@@ -10,7 +10,7 @@ Todo entrenador recuerda su primera elección en el laboratorio del Profesor Oak
 
 ### Punto 1: ¡Está evolucionando! (2,5 puntos)
 
-De cada pokémon conocemos su apodo, su especie y su nivel (de 1 a 100). En la región de Kanto se conocen 151 especies, pero en este parcial vamos a trabajar solo con las de la tabla.
+De cada pokémon conocemos su apodo y su nivel (de 1 a 100). Hay pokémon de distintas especies: en la región de Kanto se conocen 151, pero en este parcial vamos a trabajar solo con las de la tabla.
 
 | Especie | Evoluciona a | Nivel de evolución |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ Se pide que un entrenador pueda **lanzar una pokébola de su mochila a un pokém
 
 ### Punto 3: ¡Te reto! (2,5 puntos)
 
-Un entrenador puede desafiar a otro a un combate: cada uno pone a su pokémon de mayor nivel y gana el de mayor nivel (si empatan, gana el de quien desafió). El pokémon ganador sube de nivel, y queda registrado que su entrenador venció al otro.
+Un entrenador puede desafiar a otro a un combate: cada uno pone a su pokémon de mayor nivel y gana el de mayor nivel (si empatan, gana el de quien desafió). El pokémon ganador sube de nivel (salvo que ya esté en el nivel máximo), y queda registrado que su entrenador venció al otro.
 
 En su viaje, un entrenador quiere superar distintos **desafíos**:
 
@@ -68,7 +68,7 @@ Se pide:
 Cada entrenador tiene su propio criterio para considerarse un Maestro Pokémon, y puede cambiarlo a lo largo de su viaje:
 
 - **Campeón:** superó la Liga Pokémon.
-- **Coleccionista:** superó al menos 8 de los gimnasios de la región.
+- **Criador:** ningún pokémon de su equipo puede seguir evolucionando.
 - **Callejero:** venció a más de 10 entrenadores.
 
 Se pide saber si un entrenador **es un Maestro Pokémon**, y mostrar cómo tu entrenador **cambia de criterio**.
@@ -91,7 +91,7 @@ Todo entrenador recuerda su primera elección en el laboratorio del Profesor Oak
 
 ### Punto 1: ¡Está evolucionando! (2,5 puntos)
 
-De cada pokémon conocemos su apodo, su especie y su nivel (de 1 a 50). En la región de Kanto se conocen 151 especies, pero en este parcial vamos a trabajar solo con las de la tabla.
+De cada pokémon conocemos su apodo y su nivel (de 1 a 50). Hay pokémon de distintas especies: en la región de Kanto se conocen 151, pero en este parcial vamos a trabajar solo con las de la tabla.
 
 | Especie | Evoluciona a | Nivel de evolución |
 | --- | --- | --- |
@@ -129,7 +129,7 @@ Se pide que un entrenador pueda **lanzar una pokébola de su mochila a un pokém
 
 ### Punto 3: ¡Te reto! (2,5 puntos)
 
-Un entrenador puede desafiar a otro a un combate: cada uno pone a su pokémon de mayor nivel y gana el de mayor nivel (si empatan, gana el de quien fue desafiado). El pokémon ganador sube de nivel, y queda registrado que su entrenador venció al otro.
+Un entrenador puede desafiar a otro a un combate: cada uno pone a su pokémon de mayor nivel y gana el de mayor nivel (si empatan, gana el de quien fue desafiado). El pokémon ganador sube de nivel (salvo que ya esté en el nivel máximo), y queda registrado que su entrenador venció al otro.
 
 En su viaje, un entrenador quiere superar distintos **desafíos**:
 
@@ -144,7 +144,7 @@ Se pide:
 - Mostrar por consola cómo **entrenarías a tu starter para superar el gimnasio de Ciudad Celeste**: adentro hay una nadadora con un Goldeen de nivel 15 y, al final, la líder Misty con un Starmie de nivel 18 (para este parcial, ninguno de los dos evoluciona). Mostrá también cómo se consulta si superaste ese gimnasio.
 - Modelar **la Liga Pokémon** de este parcial, formada por el gimnasio de Ciudad Celeste y el campeón **Gary**, cuyo equipo es un Blastoise de nivel 40 (si no es de tu familia, alcanza con modelarlo como una especie sin evolución). Mostrá cómo llegarías a superarla.
 
-### Punto 4: ¿Sos un Maestro Pokémon? (2,5 puntos)
+### Punto 4: ¿Sos un Maestro Pokémon? (2 puntos)
 
 Cada entrenador tiene su propio criterio para considerarse un Maestro Pokémon, y puede cambiarlo a lo largo de su viaje:
 

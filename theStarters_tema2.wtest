@@ -126,6 +126,14 @@ describe "Punto 2: ¡Pokébola, ve!" {
 
 describe "Punto 3: ¡Te reto!" {
 
+  test "Un pokémon en el nivel máximo gana el combate igual, pero no sube de nivel" {
+    const tope = new Pokemon(apodo = "Tope", especie = charizard, nivel = 50, salvaje = false)
+    const red = new Entrenador(nombre = "Red", equipo = #{tope})
+    red.desafiar(nadadora)
+    assert.that(red.vencio(nadadora))
+    assert.equals(50, tope.nivel())
+  }
+
   test "Gana el entrenador cuyo pokémon tiene mayor nivel, y ese pokémon sube de nivel" {
     matias.desafiar(nadadora)                  // Chispa 5 vs Aleta 15
     assert.that(nadadora.vencio(matias))
