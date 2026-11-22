@@ -47,14 +47,16 @@ describe "Punto 1: ¡Está evolucionando!" {
 }
 
 describe "Punto 2: ¡Pokébola, ve!" {
+  const pokeball = new Pokeball(potencia = 15)
+  const superball = new Superball(potencia = 20)
   const ash = new Entrenador(nombre = "Ash", mochila = [pokeball, superball, ultraball, masterball])
 
-  test "Preguntándole a la pokébola: una Pokéball captura a un salvaje de nivel 15 y no a uno de nivel 16" {
+  test "Preguntándole a la pokébola: una Pokéball de potencia 15 captura a un salvaje de nivel 15 y no a uno de nivel 16" {
     assert.that(pokeball.captura(new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 15)))
     assert.notThat(pokeball.captura(new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 16)))
   }
 
-  test "Preguntándole a la pokébola: una Superball captura a un salvaje de nivel 30 y no a uno de nivel 31" {
+  test "Preguntándole a la pokébola: una Superball de potencia 20 captura a un salvaje de nivel 30 y no a uno de nivel 31" {
     assert.that(superball.captura(new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 30)))
     assert.notThat(superball.captura(new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 31)))
   }
@@ -124,11 +126,17 @@ describe "Punto 2: ¡Pokébola, ve!" {
     assert.notThat(ash.mochila().contains(masterball))
   }
 
-  test "Con dos pokébolas iguales en la mochila, lanzar una deja la otra" {
-    const conDosPokeballs = new Entrenador(nombre = "Blue", mochila = [pokeball, pokeball])
+  test "Preguntándole a la pokébola: dos Pokéball de distinta potencia no capturan lo mismo" {
     const salvaje = new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 45)
-    conDosPokeballs.lanzar(pokeball, salvaje)
-    assert.equals([pokeball], conDosPokeballs.mochila())
+    assert.notThat(pokeball.captura(salvaje))
+    assert.that(new Pokeball(potencia = 45).captura(salvaje))
+  }
+
+  test "La Ultraball es una sola: con dos en la mochila, lanzar una deja la otra" {
+    const conDosUltraballs = new Entrenador(nombre = "Blue", mochila = [ultraball, ultraball])
+    const salvaje = new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 45)
+    conDosUltraballs.lanzar(ultraball, salvaje)
+    assert.equals([ultraball], conDosUltraballs.mochila())
   }
 
   test "No se puede lanzar una pokébola que no está en la mochila" {

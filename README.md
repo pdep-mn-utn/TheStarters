@@ -39,8 +39,8 @@ Los entrenadores salen a capturar pokémon salvajes, es decir, los que no tienen
 
 Toda pokébola captura a un pokémon si es salvaje, y además:
 
-- **Pokéball:** es de nivel 20 o menos.
-- **Superball:** es de nivel 40 o menos.
+- **Pokéball:** cada una tiene su propia potencia, y el nivel del pokémon no puede superarla.
+- **Superball:** también tiene su propia potencia, pero el nivel del pokémon puede llegar hasta el doble.
 - **Ultraball:** todavía puede evolucionar.
 - **Masterball:** no pide nada más.
 
@@ -123,8 +123,8 @@ Los entrenadores salen a capturar pokémon salvajes, es decir, los que no tienen
 
 Toda pokébola captura a un pokémon si es salvaje, y además:
 
-- **Pokéball:** es de nivel 15 o menos.
-- **Superball:** es de nivel 30 o menos.
+- **Pokéball:** cada una tiene su propia potencia, y el nivel del pokémon no puede superarla.
+- **Superball:** también tiene su propia potencia, pero el nivel del pokémon puede llegar hasta su potencia más 10.
 - **Ultraball:** ya no puede evolucionar más.
 - **Masterball:** no pide nada más.
 
