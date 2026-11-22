@@ -56,15 +56,15 @@ Un entrenador puede desafiar a otro a un combate: cada uno pone a su pokémon de
 En su viaje, un entrenador quiere superar distintos **desafíos**:
 
 - **Entrenadores del camino:** se superan venciéndolos en un combate.
-- **Gimnasios:** adentro hay varios entrenadores, uno detrás de otro, y el último es el líder. Un gimnasio se supera venciendo a todos sus entrenadores.
-- **La Liga Pokémon:** se supera superando todos sus desafíos: los gimnasios de la región, el Alto Mando y el campeón.
+- **Gimnasios:** adentro hay varios entrenadores. Un gimnasio se supera venciendo a todos.
+- **Ligas:** están formadas por desafíos de cualquier tipo: entrenadores, gimnasios e incluso otras ligas. Una liga se supera superando todos sus desafíos.
 
 Se pide:
 
 - Que un entrenador pueda **desafiar a otro**.
 - Saber si un entrenador **superó un desafío**.
-- Mostrar por consola cómo **entrenarías a tu starter para superar el gimnasio de Ciudad Plateada**: adentro hay un campista con un Geodude de nivel 10 y, al final, el líder Brock con un Onix de nivel 14 (para este parcial, ninguno de los dos evoluciona). Mostrá también cómo se consulta si superaste ese gimnasio.
-- Modelar **la Liga Pokémon** de este parcial, formada por el gimnasio de Ciudad Plateada y el campeón **Ash**, cuyo equipo es un Charizard de nivel 40 (si no es de tu familia, alcanza con modelarlo como una especie sin evolución). Mostrá cómo llegarías a superarla.
+- Mostrar por consola cómo **entrenarías a tu starter para superar el gimnasio de Ciudad Plateada**: adentro hay un campista con un Geodude de nivel 10 y el líder Brock con un Onix de nivel 14 (para este parcial, ninguno de los dos evoluciona). Mostrá también cómo se consulta si superaste ese gimnasio.
+- Modelar **la Liga Pokémon** de este parcial, formada por el gimnasio de Ciudad Plateada y el campeón **Ash**, cuyo equipo es un Charizard de nivel 40 (si no es de tu familia, alcanza con modelarlo como una especie sin evolución).
 
 ### Punto 4: ¿Sos un Maestro Pokémon? (2 puntos)
 
@@ -140,15 +140,15 @@ Un entrenador puede desafiar a otro a un combate: cada uno pone a su pokémon de
 En su viaje, un entrenador quiere superar distintos **desafíos**:
 
 - **Entrenadores del camino:** se superan venciéndolos en un combate.
-- **Gimnasios:** adentro hay varios entrenadores, uno detrás de otro, y el último es el líder. Un gimnasio se supera venciendo a todos sus entrenadores.
-- **La Liga Pokémon:** se supera superando todos sus desafíos: los gimnasios de la región, el Alto Mando y el campeón.
+- **Gimnasios:** adentro hay varios entrenadores. Un gimnasio se supera venciendo a todos.
+- **Ligas:** están formadas por desafíos de cualquier tipo: entrenadores, gimnasios e incluso otras ligas. Una liga se supera superando todos sus desafíos.
 
 Se pide:
 
 - Que un entrenador pueda **desafiar a otro**.
 - Saber si un entrenador **superó un desafío**.
-- Mostrar por consola cómo **entrenarías a tu starter para superar el gimnasio de Ciudad Celeste**: adentro hay una nadadora con un Goldeen de nivel 15 y, al final, la líder Misty con un Starmie de nivel 18 (para este parcial, ninguno de los dos evoluciona). Mostrá también cómo se consulta si superaste ese gimnasio.
-- Modelar **la Liga Pokémon** de este parcial, formada por el gimnasio de Ciudad Celeste y el campeón **Gary**, cuyo equipo es un Blastoise de nivel 40 (si no es de tu familia, alcanza con modelarlo como una especie sin evolución). Mostrá cómo llegarías a superarla.
+- Mostrar por consola cómo **entrenarías a tu starter para superar el gimnasio de Ciudad Celeste**: adentro hay una nadadora con un Goldeen de nivel 15 y la líder Misty con un Starmie de nivel 18 (para este parcial, ninguno de los dos evoluciona). Mostrá también cómo se consulta si superaste ese gimnasio.
+- Modelar **la Liga Pokémon** de este parcial, formada por el gimnasio de Ciudad Celeste y el campeón **Gary**, cuyo equipo es un Blastoise de nivel 40 (si no es de tu familia, alcanza con modelarlo como una especie sin evolución).
 
 ### Punto 4: ¿Sos un Maestro Pokémon? (2 puntos)
 

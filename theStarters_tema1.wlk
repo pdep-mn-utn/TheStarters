@@ -204,9 +204,7 @@ const ligaPokemon = new DesafioCompuesto(desafios = [gimnasioPlateada, ash])
 //   matias.desafiar(campista)                // 14 vs 10: gana; Chispa sube a 15
 //   matias.desafiar(brock)                   // 15 vs 14: gana; Chispa sube a 16 y evoluciona
 //   gimnasioPlateada.superadoPor(matias)     // true
-//   24.times({ _ => chispa.subirDeNivel() }) // de 16 a 40 (evoluciona a charizard en el 36)
-//   matias.desafiar(ash)                     // empate 40 a 40: gana quien desafía
-//   ligaPokemon.superadoPor(matias)          // true
+//   ligaPokemon.superadoPor(matias)          // false: todavía falta vencer al campeón
 
 // ---------------------------------------------------------------------
 // Punto 4: ¿Sos un Maestro Pokémon? 

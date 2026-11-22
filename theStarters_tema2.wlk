@@ -214,9 +214,7 @@ const ligaPokemon = new DesafioCompuesto(desafios = [gimnasioCeleste, gary])
 //   matias.desafiar(nadadora)                // 19 vs 15: gana; Chispa sube a 20
 //   matias.desafiar(misty)                   // 20 vs 18: gana; Chispa sube a 21
 //   gimnasioCeleste.superadoPor(matias)      // true
-//   20.times({ _ => chispa.subirDeNivel() }) // de 21 a 41 (evoluciona a charizard en el 36)
-//   matias.desafiar(gary)                    // 41 vs 40: gana (con 40 empataría y perdería)
-//   ligaPokemon.superadoPor(matias)          // true
+//   ligaPokemon.superadoPor(matias)          // false: todavía falta vencer al campeón
 
 // ---------------------------------------------------------------------
 // Punto 4: ¿Sos un Maestro Pokémon?  

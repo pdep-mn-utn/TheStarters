@@ -236,6 +236,21 @@ describe "Punto 3: ¡Te reto!" {
     assert.that(ligaPokemon.superadoPor(matias))
     assert.equals(charizard, chispa.especie())
   }
+
+  test "Una liga puede estar dentro de otra liga, junto con desafíos de otro tipo" {
+    const rival = new Entrenador(nombre = "Rival", equipo = #{new Pokemon(apodo = "Novato", especie = charizard, salvaje = false)})
+    const ligaMayor = new DesafioCompuesto(desafios = [ligaPokemon, rival])
+    assert.notThat(ligaMayor.superadoPor(matias))
+    14.times({ _ => chispa.subirDeNivel() })
+    matias.desafiar(nadadora)
+    matias.desafiar(misty)
+    20.times({ _ => chispa.subirDeNivel() })
+    matias.desafiar(gary)
+    assert.that(ligaPokemon.superadoPor(matias))
+    assert.notThat(ligaMayor.superadoPor(matias))   // falta el rival
+    matias.desafiar(rival)
+    assert.that(ligaMayor.superadoPor(matias))
+  }
 }
 
 describe "Punto 4: ¿Sos un Maestro Pokémon?" {
