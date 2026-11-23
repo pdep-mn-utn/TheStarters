@@ -47,11 +47,32 @@ describe "Punto 1: ¡Está evolucionando!" {
 }
 
 describe "Punto 2: ¡Pokébola, ve!" {
-  const pokeball = new Pokeball()
-  const superball = new Superball()
-  const ultraball = new Ultraball()
-  const masterball = new Masterball()
+  const pokeball = new Pokeball(potencia = 15)
+  const superball = new Superball(potencia = 20)
   const ash = new Entrenador(nombre = "Ash", mochila = [pokeball, superball, ultraball, masterball])
+
+  test "Preguntándole a la pokébola: una Pokéball de potencia 15 captura a un salvaje de nivel 15 y no a uno de nivel 16" {
+    assert.that(pokeball.captura(new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 15)))
+    assert.notThat(pokeball.captura(new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 16)))
+  }
+
+  test "Preguntándole a la pokébola: una Superball de potencia 20 captura a un salvaje de nivel 30 y no a uno de nivel 31" {
+    assert.that(superball.captura(new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 30)))
+    assert.notThat(superball.captura(new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 31)))
+  }
+
+  test "Preguntándole a la pokébola: una Ultraball captura a un salvaje de especie final y no a uno que todavía puede evolucionar" {
+    assert.that(ultraball.captura(new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 5)))
+    assert.notThat(ultraball.captura(new Pokemon(apodo = "Salvaje", especie = charmeleon, nivel = 35)))
+  }
+
+  test "Preguntándole a la pokébola: una Masterball captura a cualquier salvaje" {
+    assert.that(masterball.captura(new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 45)))
+  }
+
+  test "Preguntándole a la pokébola: ninguna captura a un pokémon que ya tiene entrenador" {
+    assert.notThat([pokeball, superball, ultraball, masterball].any({ pokebola => pokebola.captura(chispa) }))
+  }
 
   test "Una Pokéball captura a un pokémon salvaje de nivel 15 y lo suma al equipo" {
     const salvaje = new Pokemon(apodo = "Salvaje", especie = charmander, nivel = 15)
@@ -105,11 +126,24 @@ describe "Punto 2: ¡Pokébola, ve!" {
     assert.notThat(ash.mochila().contains(masterball))
   }
 
+  test "Preguntándole a la pokébola: dos Pokéball de distinta potencia no capturan lo mismo" {
+    const salvaje = new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 45)
+    assert.notThat(pokeball.captura(salvaje))
+    assert.that(new Pokeball(potencia = 45).captura(salvaje))
+  }
+
+  test "La Ultraball es una sola: con dos en la mochila, lanzar una deja la otra" {
+    const conDosUltraballs = new Entrenador(nombre = "Blue", mochila = [ultraball, ultraball])
+    const salvaje = new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 45)
+    conDosUltraballs.lanzar(ultraball, salvaje)
+    assert.equals([ultraball], conDosUltraballs.mochila())
+  }
+
   test "No se puede lanzar una pokébola que no está en la mochila" {
-    const otraPokeball = new Pokeball()
+    const sinMasterball = new Entrenador(nombre = "Ash", mochila = [pokeball, superball])
     const salvaje = new Pokemon(apodo = "Salvaje", especie = charmander, nivel = 5)
-    assert.throwsExceptionWithMessage("Ash no tiene esa pokébola en la mochila", { ash.lanzar(otraPokeball, salvaje) })
-    assert.equals(4, ash.mochila().size())
+    assert.throwsExceptionWithMessage("Ash no tiene esa pokébola en la mochila", { sinMasterball.lanzar(masterball, salvaje) })
+    assert.equals([pokeball, superball], sinMasterball.mochila())
     assert.that(salvaje.esSalvaje())
   }
 
@@ -125,6 +159,14 @@ describe "Punto 2: ¡Pokébola, ve!" {
 }
 
 describe "Punto 3: ¡Te reto!" {
+
+  test "Un pokémon en el nivel máximo gana el combate igual, pero no sube de nivel" {
+    const tope = new Pokemon(apodo = "Tope", especie = charizard, nivel = 50, salvaje = false)
+    const red = new Entrenador(nombre = "Red", equipo = #{tope})
+    red.desafiar(nadadora)
+    assert.that(red.vencio(nadadora))
+    assert.equals(50, tope.nivel())
+  }
 
   test "Gana el entrenador cuyo pokémon tiene mayor nivel, y ese pokémon sube de nivel" {
     matias.desafiar(nadadora)                  // Chispa 5 vs Aleta 15
@@ -193,6 +235,21 @@ describe "Punto 3: ¡Te reto!" {
     matias.desafiar(gary)                      // 41 vs 40
     assert.that(ligaPokemon.superadoPor(matias))
     assert.equals(charizard, chispa.especie())
+  }
+
+  test "Una liga puede estar dentro de otra liga, junto con desafíos de otro tipo" {
+    const rival = new Entrenador(nombre = "Rival", equipo = #{new Pokemon(apodo = "Novato", especie = charizard, salvaje = false)})
+    const ligaMayor = new DesafioCompuesto(desafios = [ligaPokemon, rival])
+    assert.notThat(ligaMayor.superadoPor(matias))
+    14.times({ _ => chispa.subirDeNivel() })
+    matias.desafiar(nadadora)
+    matias.desafiar(misty)
+    20.times({ _ => chispa.subirDeNivel() })
+    matias.desafiar(gary)
+    assert.that(ligaPokemon.superadoPor(matias))
+    assert.notThat(ligaMayor.superadoPor(matias))   // falta el rival
+    matias.desafiar(rival)
+    assert.that(ligaMayor.superadoPor(matias))
   }
 }
 
@@ -294,7 +351,6 @@ describe "Bonus: ¡Pika pika!" {
   }
 
   test "Pikachu todavía puede evolucionar, así que una Ultraball no lo captura" {
-    const ultraball = new Ultraball()
     const ash = new Entrenador(nombre = "Ash", mochila = [ultraball])
     ash.lanzar(ultraball, pika)
     assert.notThat(ash.equipo().contains(pika))
