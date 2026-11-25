@@ -149,7 +149,7 @@ describe "Punto 2: ¡Pokébola, ve!" {
 
   test "No se puede lanzar una pokébola con el equipo completo" {
     const equipoCompleto = #{}
-    6.times({ i => equipoCompleto.add(new Pokemon(apodo = "Pk" + i, especie = charizard, salvaje = false)) })
+    6.times({ numeroDePokemon => equipoCompleto.add(new Pokemon(apodo = "Pokemon" + numeroDePokemon, especie = charizard, salvaje = false)) })
     const misty = new Entrenador(nombre = "Misty", equipo = equipoCompleto, mochila = [masterball])
     const salvaje = new Pokemon(apodo = "Salvaje", especie = charizard, nivel = 5)
     assert.throwsExceptionWithMessage("Misty ya tiene el equipo completo", { misty.lanzar(masterball, salvaje) })
@@ -159,6 +159,19 @@ describe "Punto 2: ¡Pokébola, ve!" {
 }
 
 describe "Punto 3: ¡Te reto!" {
+
+  test "Un entrenador sin pokémon no puede desafiar a otro" {
+    const novato = new Entrenador(nombre = "Novato")
+    assert.throwsExceptionWithMessage("Novato no tiene pokémon para combatir", { novato.desafiar(campista) })
+    assert.notThat(campista.vencio(novato))
+  }
+
+  test "No se puede desafiar a un entrenador sin pokémon" {
+    const novato = new Entrenador(nombre = "Novato")
+    assert.throwsExceptionWithMessage("Novato no tiene pokémon para combatir", { matias.desafiar(novato) })
+    assert.notThat(matias.vencio(novato))
+    assert.equals(5, chispa.nivel())
+  }
 
   test "Gana el entrenador cuyo pokémon tiene mayor nivel, y ese pokémon sube de nivel" {
     matias.desafiar(campista)                  // Chispa 5 vs Rocoso 10
@@ -203,36 +216,36 @@ describe "Punto 3: ¡Te reto!" {
     assert.equals(charmeleon, chispa.especie())
   }
 
-  test "Superar el gimnasio no alcanza para superar la Liga: falta el campeón" {
+  test "Superar el gimnasio de Ciudad Plateada no alcanza para superar el de la Meseta Añil: falta Ash" {
     9.times({ _ => chispa.subirDeNivel() })
     matias.desafiar(campista)
     matias.desafiar(brock)
-    assert.notThat(ligaPokemon.superadoPor(matias))
+    assert.notThat(gimnasioMesetaAnil.superadoPor(matias))
   }
 
-  test "Entrenando a Chispa se supera la Liga: el gimnasio y el campeón Ash" {
+  test "Entrenando a Chispa se supera el Gimnasio de la Meseta Añil: el gimnasio de Ciudad Plateada y Ash" {
     9.times({ _ => chispa.subirDeNivel() })
     matias.desafiar(campista)
     matias.desafiar(brock)                     // nivel 16
     24.times({ _ => chispa.subirDeNivel() })   // nivel 40, evoluciona a charizard en el 36
     matias.desafiar(ash)                       // empate 40 a 40: gana quien desafía
-    assert.that(ligaPokemon.superadoPor(matias))
+    assert.that(gimnasioMesetaAnil.superadoPor(matias))
     assert.equals(charizard, chispa.especie())
   }
 
-  test "Una liga puede estar dentro de otra liga, junto con desafíos de otro tipo" {
+  test "Un gimnasio puede estar dentro de otro gimnasio, junto con entrenadores" {
     const rival = new Entrenador(nombre = "Rival", equipo = #{new Pokemon(apodo = "Novato", especie = charizard, salvaje = false)})
-    const ligaMayor = new DesafioCompuesto(desafios = [ligaPokemon, rival])
-    assert.notThat(ligaMayor.superadoPor(matias))
+    const gimnasioMayor = new Gimnasio(desafios = [gimnasioMesetaAnil, rival])
+    assert.notThat(gimnasioMayor.superadoPor(matias))
     9.times({ _ => chispa.subirDeNivel() })
     matias.desafiar(campista)
     matias.desafiar(brock)
     24.times({ _ => chispa.subirDeNivel() })
     matias.desafiar(ash)
-    assert.that(ligaPokemon.superadoPor(matias))
-    assert.notThat(ligaMayor.superadoPor(matias))   // falta el rival
+    assert.that(gimnasioMesetaAnil.superadoPor(matias))
+    assert.notThat(gimnasioMayor.superadoPor(matias))   // falta el rival
     matias.desafiar(rival)
-    assert.that(ligaMayor.superadoPor(matias))
+    assert.that(gimnasioMayor.superadoPor(matias))
   }
 }
 
@@ -244,30 +257,30 @@ describe "Punto 4: ¿Sos un Maestro Pokémon?" {
     matias.desafiar(brock)
   }
 
-  method superarLiga() {
+  method superarMesetaAnil() {
     self.superarGimnasio()
     24.times({ _ => chispa.subirDeNivel() })
     matias.desafiar(ash)
   }
 
   method vencerRivales(cantidad) {
-    cantidad.times({ i =>
-      matias.desafiar(new Entrenador(nombre = "Rival" + i,
-        equipo = #{ new Pokemon(apodo = "Debil" + i, especie = geodude, salvaje = false) }))
+    cantidad.times({ numeroDeRival =>
+      matias.desafiar(new Entrenador(nombre = "Rival" + numeroDeRival,
+        equipo = #{ new Pokemon(apodo = "Debil" + numeroDeRival, especie = geodude, salvaje = false) }))
     })
   }
 
-  test "Un campeón no es Maestro Pokémon si no superó la Liga" {
+  test "Un campeón no es Maestro Pokémon si no superó el Gimnasio de la Meseta Añil" {
     assert.notThat(matias.esMaestroPokemon())
   }
 
-  test "Un campeón no es Maestro Pokémon si solo superó el gimnasio" {
+  test "Un campeón no es Maestro Pokémon si solo superó el gimnasio de Ciudad Plateada" {
     self.superarGimnasio()
     assert.notThat(matias.esMaestroPokemon())
   }
 
-  test "Un campeón es Maestro Pokémon cuando supera la Liga" {
-    self.superarLiga()
+  test "Un campeón es Maestro Pokémon cuando supera el Gimnasio de la Meseta Añil" {
+    self.superarMesetaAnil()
     assert.that(matias.esMaestroPokemon())
   }
 
@@ -296,7 +309,7 @@ describe "Punto 4: ¿Sos un Maestro Pokémon?" {
   }
 
   test "Al cambiar de criterio, el entrenador sigue siendo el mismo y cambia su respuesta" {
-    self.superarLiga()
+    self.superarMesetaAnil()
     assert.that(matias.esMaestroPokemon())
     matias.criterioDeMaestria(callejero)
     assert.notThat(matias.esMaestroPokemon())

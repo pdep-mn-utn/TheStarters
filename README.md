@@ -51,28 +51,27 @@ Se pide:
 
 ### Punto 3: ¡Te reto! (3 puntos)
 
-Un entrenador puede desafiar a otro a un combate: cada uno pone a su pokémon de mayor nivel y gana el de mayor nivel (si empatan, gana el de quien desafió). El pokémon ganador sube de nivel (salvo que ya esté en el nivel máximo), y queda registrado que su entrenador venció al otro.
+Un entrenador puede desafiar a otro a un combate: cada uno pone a su pokémon de mayor nivel y gana el de mayor nivel (si empatan, gana el de quien desafió). El pokémon ganador sube de nivel (salvo que ya esté en el nivel máximo), y queda registrado que su entrenador venció al otro. Para combatir, los dos entrenadores tienen que tener al menos un pokémon: hay que validarlo antes de empezar el combate.
 
 En su viaje, un entrenador quiere superar distintos **desafíos**:
 
 - **Entrenadores del camino:** se superan venciéndolos en un combate.
-- **Gimnasios:** adentro hay varios entrenadores. Un gimnasio se supera venciendo a todos.
-- **Ligas:** están formadas por desafíos de cualquier tipo: entrenadores, gimnasios e incluso otras ligas. Una liga se supera superando todos sus desafíos.
+- **Gimnasios:** adentro hay desafíos de cualquier tipo: entrenadores e incluso otros gimnasios. Un gimnasio se supera superando todos sus desafíos.
 
 Se pide:
 
 - Que un entrenador pueda **desafiar a otro**.
 - Saber si un entrenador **superó un desafío**.
 - Mostrar por consola cómo **entrenarías a tu starter para superar el gimnasio de Ciudad Plateada**: adentro hay un campista con un Geodude de nivel 10 y el líder Brock con un Onix de nivel 14 (para este parcial, ninguno de los dos evoluciona). Mostrá también cómo se consulta si superaste ese gimnasio.
-- Modelar **la Liga Pokémon** de este parcial, formada por el gimnasio de Ciudad Plateada y el campeón **Ash**, cuyo equipo es un Charizard de nivel 40 (si no es de tu familia, alcanza con modelarlo como una especie sin evolución).
+- Modelar **el Gimnasio de la Meseta Añil**, donde hay que superar el gimnasio de Ciudad Plateada y al entrenador de élite **Ash**, cuyo equipo es un Charizard de nivel 40 (si no es de tu familia, alcanza con modelarlo como una especie sin evolución).
 
 ### Punto 4: ¿Sos un Maestro Pokémon? (2 puntos)
 
 Cada entrenador tiene su propio criterio para considerarse un Maestro Pokémon, y puede cambiarlo a lo largo de su viaje:
 
-- **Campeón:** superó la Liga Pokémon.
+- **Campeón:** superó el Gimnasio de la Meseta Añil.
 - **Criador:** ningún pokémon de su equipo puede seguir evolucionando.
-- **Callejero:** venció a más de 10 entrenadores.
+- **Callejero:** venció a más de 10 entrenadores distintos.
 
 Se pide saber si un entrenador **es un Maestro Pokémon**, y mostrar cómo tu entrenador **cambia de criterio**.
 
@@ -80,7 +79,7 @@ Se pide saber si un entrenador **es un Maestro Pokémon**, y mostrar cómo tu en
 
 Agregar a **Pikachu**, que evoluciona a **Raichu** (sin evolución). Pikachu no evoluciona por nivel: lo hace solamente si se le da una Piedra Trueno.
 
-Se pide que un pokémon pueda **recibir una Piedra Trueno**, teniendo en cuenta las reglas del negocio. En caso de no cumplir alguna, defina de qué manera debe responder.
+Se pide que un pokémon pueda **recibir una Piedra Trueno**. Si el pokémon no evoluciona con la piedra, la operación debe fallar: no puede terminar como si nada hubiera pasado.
 
 **Nota:** la nota es la suma de los puntos obtenidos, con un máximo de 10. Se aprueba con 6. Los puntos 1 a 4 suman 10; el bonus es opcional y suma 1 punto extra.
 
@@ -135,26 +134,25 @@ Se pide:
 
 ### Punto 3: ¡Te reto! (3 puntos)
 
-Un entrenador puede desafiar a otro a un combate: cada uno pone a su pokémon de mayor nivel y gana el de mayor nivel (si empatan, gana el de quien fue desafiado). El pokémon ganador sube de nivel (salvo que ya esté en el nivel máximo), y queda registrado que su entrenador venció al otro.
+Un entrenador puede desafiar a otro a un combate: cada uno pone a su pokémon de mayor nivel y gana el de mayor nivel (si empatan, gana el de quien fue desafiado). El pokémon ganador sube de nivel (salvo que ya esté en el nivel máximo), y queda registrado que su entrenador venció al otro. Para combatir, los dos entrenadores tienen que tener al menos un pokémon: hay que validarlo antes de empezar el combate.
 
 En su viaje, un entrenador quiere superar distintos **desafíos**:
 
 - **Entrenadores del camino:** se superan venciéndolos en un combate.
-- **Gimnasios:** adentro hay varios entrenadores. Un gimnasio se supera venciendo a todos.
-- **Ligas:** están formadas por desafíos de cualquier tipo: entrenadores, gimnasios e incluso otras ligas. Una liga se supera superando todos sus desafíos.
+- **Gimnasios:** adentro hay desafíos de cualquier tipo: entrenadores e incluso otros gimnasios. Un gimnasio se supera superando todos sus desafíos.
 
 Se pide:
 
 - Que un entrenador pueda **desafiar a otro**.
 - Saber si un entrenador **superó un desafío**.
 - Mostrar por consola cómo **entrenarías a tu starter para superar el gimnasio de Ciudad Celeste**: adentro hay una nadadora con un Goldeen de nivel 15 y la líder Misty con un Starmie de nivel 18 (para este parcial, ninguno de los dos evoluciona). Mostrá también cómo se consulta si superaste ese gimnasio.
-- Modelar **la Liga Pokémon** de este parcial, formada por el gimnasio de Ciudad Celeste y el campeón **Gary**, cuyo equipo es un Blastoise de nivel 40 (si no es de tu familia, alcanza con modelarlo como una especie sin evolución).
+- Modelar **el Gimnasio de la Meseta Añil**, donde hay que superar el gimnasio de Ciudad Celeste y al entrenador de élite **Gary**, cuyo equipo es un Blastoise de nivel 40 (si no es de tu familia, alcanza con modelarlo como una especie sin evolución).
 
 ### Punto 4: ¿Sos un Maestro Pokémon? (2 puntos)
 
 Cada entrenador tiene su propio criterio para considerarse un Maestro Pokémon, y puede cambiarlo a lo largo de su viaje:
 
-- **Campeón:** superó la Liga Pokémon.
+- **Campeón:** superó el Gimnasio de la Meseta Añil.
 - **Veterano:** su pokémon de mayor nivel es de nivel 40 o más.
 - **Completo:** tiene el equipo completo.
 
@@ -164,6 +162,6 @@ Se pide saber si un entrenador **es un Maestro Pokémon**, y mostrar cómo tu en
 
 Agregar a **Pikachu**, que evoluciona a **Raichu** (sin evolución). Pikachu no evoluciona por nivel: lo hace solamente si se le da una Piedra Trueno y ya tiene nivel 20 o más.
 
-Se pide que un pokémon pueda **recibir una Piedra Trueno**, teniendo en cuenta las reglas del negocio. En caso de no cumplir alguna, defina de qué manera debe responder.
+Se pide que un pokémon pueda **recibir una Piedra Trueno**. Si el pokémon no evoluciona con la piedra, o todavía no tiene el nivel necesario, la operación debe fallar: no puede terminar como si nada hubiera pasado.
 
 **Nota:** la nota es la suma de los puntos obtenidos, con un máximo de 10. Se aprueba con 6. Los puntos 1 a 4 suman 10; el bonus es opcional y suma 1 punto extra.

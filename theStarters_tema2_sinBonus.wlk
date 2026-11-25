@@ -129,7 +129,17 @@ class Entrenador {
   method pokemonMasFuerte() = equipo.max({ pokemon => pokemon.nivel() })
   method nivelDelMasFuerte() = self.pokemonMasFuerte().nivel()
 
+  method tienePokemon() = !equipo.isEmpty()
+  method tienePokemonDeNivel(nivelMinimo) = equipo.any({ pokemon => pokemon.nivel() >= nivelMinimo })
+
+  method validarQuePuedeCombatir() {
+    if (!self.tienePokemon())
+      throw new DomainException(message = nombre + " no tiene pokémon para combatir")
+  }
+
   method desafiar(rival) {
+    self.validarQuePuedeCombatir()
+    rival.validarQuePuedeCombatir()
     if (self.nivelDelMasFuerte() > rival.nivelDelMasFuerte())   // empate: gana el desafiado
       self.ganarContra(rival)
     else
@@ -155,12 +165,12 @@ const matias = new Entrenador(nombre = "Matías", equipo = #{chispa}, mochila = 
 // Punto 3: ¡Te reto! 
 // ---------------------------------------------------------------------
 
-class DesafioCompuesto {
+class Gimnasio {
   const desafios = []
   method superadoPor(retador) = desafios.all({ desafio => desafio.superadoPor(retador) })
 }
 
-// Gimnasio de Ciudad Celeste: el último entrenador es la líder
+// Gimnasio de Ciudad Celeste
 const goldeen = new EspecieFinal()
 const starmie = new EspecieFinal()
 
@@ -170,34 +180,34 @@ const nadadora = new Entrenador(nombre = "Nadadora", equipo = #{aleta})
 const estrella = new Pokemon(apodo = "Estrella", especie = starmie, nivel = 18, salvaje = false)
 const misty = new Entrenador(nombre = "Misty", equipo = #{estrella})
 
-const gimnasioCeleste = new DesafioCompuesto(desafios = [nadadora, misty])
+const gimnasioCeleste = new Gimnasio(desafios = [nadadora, misty])
 
-// La Liga de este parcial: el gimnasio (compuesto) y el campeón Gary (hoja)
+// Gimnasio de la Meseta Añil: adentro están el gimnasio de Ciudad Celeste y el entrenador de élite Gary
 const blastoise = new EspecieFinal()   // no es de la familia elegida: alcanza como especie sin evolución
 const blastoiseDeGary = new Pokemon(apodo = "Blastoise de Gary", especie = blastoise, nivel = 40, salvaje = false)
 const gary = new Entrenador(nombre = "Gary", equipo = #{blastoiseDeGary})
 
-const ligaPokemon = new DesafioCompuesto(desafios = [gimnasioCeleste, gary])
+const gimnasioMesetaAnil = new Gimnasio(desafios = [gimnasioCeleste, gary])
 
 // En consola:
 //   14.times({ _ => chispa.subirDeNivel() }) // Chispa pasa de nivel 5 a 19 (evoluciona en el 16)
 //   matias.desafiar(nadadora)                // 19 vs 15: gana; Chispa sube a 20
 //   matias.desafiar(misty)                   // 20 vs 18: gana; Chispa sube a 21
 //   gimnasioCeleste.superadoPor(matias)      // true
-//   ligaPokemon.superadoPor(matias)          // false: todavía falta vencer al campeón
+//   gimnasioMesetaAnil.superadoPor(matias)   // false: todavía falta vencer a Gary
 
 // ---------------------------------------------------------------------
 // Punto 4: ¿Sos un Maestro Pokémon?  
 // ---------------------------------------------------------------------
 
 object campeon {
-  const liga = ligaPokemon
-  method esMaestro(entrenador) = liga.superadoPor(entrenador)
+  const gimnasio = gimnasioMesetaAnil
+  method esMaestro(entrenador) = gimnasio.superadoPor(entrenador)
 }
 
 object veterano {
   method nivelMinimo() = 40
-  method esMaestro(entrenador) = entrenador.nivelDelMasFuerte() >= self.nivelMinimo()
+  method esMaestro(entrenador) = entrenador.tienePokemonDeNivel(self.nivelMinimo())
 }
 
 object completo {

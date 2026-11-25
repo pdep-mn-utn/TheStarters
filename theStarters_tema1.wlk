@@ -55,23 +55,25 @@ class EspecieFinal inherits Especie {
   override method puedeEvolucionar() = false
 }
 
-class EspecieQueEvolucionaPorNivel inherits Especie {
+// Lo común a toda especie que evoluciona: a qué especie y cómo se hace
+class EspecieQueEvoluciona inherits Especie {
   const evolucion
-  const nivelDeEvolucion
 
   override method puedeEvolucionar() = true
 
+  method evolucionar(pokemon) { pokemon.evolucionarA(evolucion) }
+}
+
+class EspecieQueEvolucionaPorNivel inherits EspecieQueEvoluciona {
+  const nivelDeEvolucion
+
   override method evolucionarSiCorresponde(pokemon) {
-    if (pokemon.nivel() == nivelDeEvolucion) pokemon.evolucionarA(evolucion)
+    if (pokemon.nivel() == nivelDeEvolucion) self.evolucionar(pokemon)
   }
 }
 
-class EspecieQueEvolucionaConPiedra inherits Especie {
-  const evolucion
-
-  override method puedeEvolucionar() = true
-
-  override method recibirPiedraTrueno(pokemon) { pokemon.evolucionarA(evolucion) }
+class EspecieQueEvolucionaConPiedra inherits EspecieQueEvoluciona {
+  override method recibirPiedraTrueno(pokemon) { self.evolucionar(pokemon) }
 }
 
 // Familia elegida: Charmander
@@ -149,7 +151,16 @@ class Entrenador {
   method pokemonMasFuerte() = equipo.max({ pokemon => pokemon.nivel() })
   method nivelDelMasFuerte() = self.pokemonMasFuerte().nivel()
 
+  method tienePokemon() = !equipo.isEmpty()
+
+  method validarQuePuedeCombatir() {
+    if (!self.tienePokemon())
+      throw new DomainException(message = nombre + " no tiene pokémon para combatir")
+  }
+
   method desafiar(rival) {
+    self.validarQuePuedeCombatir()
+    rival.validarQuePuedeCombatir()
     if (self.nivelDelMasFuerte() >= rival.nivelDelMasFuerte())
       self.ganarContra(rival)
     else
@@ -176,12 +187,12 @@ const matias = new Entrenador(nombre = "Matías", equipo = #{chispa}, mochila = 
 // Punto 3: ¡Te reto!  
 // ---------------------------------------------------------------------
 
-class DesafioCompuesto {
+class Gimnasio {
   const desafios = []
   method superadoPor(retador) = desafios.all({ desafio => desafio.superadoPor(retador) })
 }
 
-// Gimnasio de Ciudad Plateada: el último entrenador es el líder
+// Gimnasio de Ciudad Plateada
 const geodude = new EspecieFinal()
 const onix = new EspecieFinal()
 
@@ -191,28 +202,28 @@ const campista = new Entrenador(nombre = "Campista", equipo = #{rocoso})
 const rocky = new Pokemon(apodo = "Rocky", especie = onix, nivel = 14, salvaje = false)
 const brock = new Entrenador(nombre = "Brock", equipo = #{rocky})
 
-const gimnasioPlateada = new DesafioCompuesto(desafios = [campista, brock])
+const gimnasioPlateada = new Gimnasio(desafios = [campista, brock])
 
-// La Liga de este parcial: el gimnasio (compuesto) y el campeón Ash (hoja)
+// Gimnasio de la Meseta Añil: adentro están el gimnasio de Ciudad Plateada y el entrenador de élite Ash
 const charizardDeAsh = new Pokemon(apodo = "Charizard de Ash", especie = charizard, nivel = 40, salvaje = false)
 const ash = new Entrenador(nombre = "Ash", equipo = #{charizardDeAsh})
 
-const ligaPokemon = new DesafioCompuesto(desafios = [gimnasioPlateada, ash])
+const gimnasioMesetaAnil = new Gimnasio(desafios = [gimnasioPlateada, ash])
 
 // En consola:
 //   9.times({ _ => chispa.subirDeNivel() })  // Chispa pasa de nivel 5 a 14
 //   matias.desafiar(campista)                // 14 vs 10: gana; Chispa sube a 15
 //   matias.desafiar(brock)                   // 15 vs 14: gana; Chispa sube a 16 y evoluciona
 //   gimnasioPlateada.superadoPor(matias)     // true
-//   ligaPokemon.superadoPor(matias)          // false: todavía falta vencer al campeón
+//   gimnasioMesetaAnil.superadoPor(matias)   // false: todavía falta vencer a Ash
 
 // ---------------------------------------------------------------------
 // Punto 4: ¿Sos un Maestro Pokémon? 
 // ---------------------------------------------------------------------
 
 object campeon {
-  const liga = ligaPokemon
-  method esMaestro(entrenador) = liga.superadoPor(entrenador)
+  const gimnasio = gimnasioMesetaAnil
+  method esMaestro(entrenador) = gimnasio.superadoPor(entrenador)
 }
 
 object criador {
